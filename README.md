@@ -1,1 +1,2 @@
 # Pay-all-app
+App to pay all accounts in one shop.Register with shops and sign agreements.Cash will only be excepted if business can directly pay the bill via eft to the registered company.Receipt of payment must be provided to clients. 
