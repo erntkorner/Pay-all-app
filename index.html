@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay Municipality - Demo</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;padding:15px}
+.card{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+h2{color:#0a7a42;margin:0}
+p{color:#666;font-size:14px}
+label{font-weight:bold;font-size:14px}
+input{width:100%;padding:12px;margin:8px 0 15px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+.check{background:#e8f5ee;color:#0a7a42}
+.pay{background:#0a7a42;color:white;margin-top:10px}
+.result{background:#eef7ff;padding:15px;border-radius:10px;margin-top:15px;display:none}
+.receipt{background:#e8f5ee;padding:15px;border-radius:10px;margin-top:15px;display:none}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>PAY MUNICIPALITY</h2>
+<p>City of Windhoek - Demo (No Real Money)</p>
+
+<label>Account Number</label>
+<input id="acc" placeholder="e.g. 000123456">
+
+<label>Name on Bill</label>
+<input id="name" placeholder="e.g. Ernst Korner">
+
+<label>Amount N$</label>
+<input id="amount" type="number" placeholder="e.g. 850">
+
+<button class="check" onclick="checkAcc()">CHECK ACCOUNT</button>
+
+<div id="result" class="result">
+<b>Account Found ✅</b><br>
+Name: <span id="rName"></span><br>
+Address: 12 Independence Ave, Windhoek<br>
+Amount Due: N$ <span id="rAmount"></span><br><br>
+<button class="pay" onclick="payNow()">PAY NOW</button>
+</div>
+
+<div id="receipt" class="receipt">
+<b>✅ PAYMENT SUCCESSFUL</b><br><br>
+Paid: N$ <span id="pAmount"></span> to City of Windhoek<br>
+Account: <span id="pAcc"></span><br>
+Name: <span id="pName"></span><br>
+Ref: WIN-<span id="ref"></span><br>
+Your Commission: N$ 5.00<br><br>
+<button class="check" onclick="location.reload()">NEW PAYMENT</button>
+</div>
+
+</div>
+
+<script>
+function checkAcc(){
+  let name = document.getElementById('name').value;
+  let amount = document.getElementById('amount').value;
+  if(!name || !amount){ alert("Please fill Name and Amount"); return; }
+  document.getElementById('rName').innerText = name;
+  document.getElementById('rAmount').innerText = amount;
+  document.getElementById('result').style.display = 'block';
+}
+function payNow(){
+  let acc = document.getElementById('acc').value;
+  let name = document.getElementById('name').value;
+  let amount = document.getElementById('amount').value;
+  document.getElementById('pAcc').innerText = acc;
+  document.getElementById('pName').innerText = name;
+  document.getElementById('pAmount').innerText = amount;
+  document.getElementById('ref').innerText = Math.floor(10000 + Math.random()*89999);
+  document.getElementById('receipt').style.display = 'block';
+  document.getElementById('result').style.display = 'none';
+}
+</script>
+</body>
+</html>
